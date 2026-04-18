@@ -10,7 +10,7 @@ Sveobuhvatna platforma za pregled i recenzije ugostiteljskih objekata.
 - **Aldin:** Kontejnerizacija aplikacije (Docker), pisanje `docker-compose` konfiguracije i automatizacija deploymenta.
 - **Lamija:** Optimizacija performansi frontend kontejnera i rad sa okruženjskim varijablama unutar Docker okruženja.
 - **Tajra:** Upravljanje resursima dizajna unutar repozitorija i dokumentacija sistemskih zahtjeva za korisnički interfejs.
-- 
+  
 ## Tehnička Dokumentacija
 
 ### Tech Stack
