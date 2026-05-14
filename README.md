@@ -14,8 +14,8 @@ Sveobuhvatna platforma za pregled i recenzije ugostiteljskih objekata.
 ## Tehnička Dokumentacija
 
 ### Tech Stack
-- **Frontend:** React 18.x (Tailwind CSS)
-- **Backend:** Node.js 18.x (JSON Server)
+- **Frontend:** React 18.2, Vite 5.1, React Router 6.22, React Toastify, React Icons, CSS Modules + Global CSS 
+- **Backend:** Node.js 18.x, JSON Server 0.17.4, db.json 
 - **Kontejnerizacija:** Docker 24.x
 - **Infrastruktura:** Docker Compose, GitHub Actions
 - **Cloud:** Google Cloud Platform (GCP Cloud Run)
