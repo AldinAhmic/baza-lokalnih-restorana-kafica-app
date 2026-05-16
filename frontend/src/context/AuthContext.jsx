@@ -33,9 +33,8 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('zfg_user');
     setUser(null);
   };
-
-  //dodavanje isAdmin, isGuest i isAuthenticated funkcionalnosti
-
+  // dodavanje isAdmin, isGuest i isAuthenticated funkcionalnosti...
+  
   const isAdmin = user?.role === 'admin';
   const isGuest = user?.role === 'guest';
   const isAuthenticated = !!user;

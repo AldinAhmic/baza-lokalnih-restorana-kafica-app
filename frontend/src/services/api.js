@@ -49,8 +49,8 @@ export const updateReservation = (id, data) => request(`/reservations/${id}`, { 
 export const deleteReservation = (id) => request(`/reservations/${id}`, { method: 'DELETE' });
 
 // Users
-export const getUsers = () => request('/users');
-export const deleteUser = (id) => request(`/users/${id}`, { method: 'DELETE' });
+ export const getUsers = () => request('/users');
+ export const deleteUser = (id) => request(`/users/${id}`, { method: 'DELETE' });
 
 //  Messages
 export const getMessages = () => request('/messages');
