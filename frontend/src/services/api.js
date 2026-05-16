@@ -50,7 +50,7 @@ export const deleteReservation = (id) => request(`/reservations/${id}`, { method
 
 // Users
  export const getUsers = () => request('/users');
- export const deleteUser = (id) => request(`/users/${id}`, { method: 'DELETE' });
+export const deleteUser = (id) => request(`/users/${id}`, { method: 'DELETE' });
 
 //  Messages
 export const getMessages = () => request('/messages');
