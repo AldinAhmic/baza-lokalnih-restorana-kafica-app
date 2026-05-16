@@ -40,6 +40,7 @@ export const createCafe = (data) => request('/cafes', { method: 'POST', body: JS
 export const updateCafe = (id, data) => request(`/cafes/${id}`, { method: 'PUT', body: JSON.stringify(data) });
 export const deleteCafe = (id) => request(`/cafes/${id}`, { method: 'DELETE' });
 
+
 // Reservations
 export const getReservations = () => request('/reservations');
 export const getUserReservations = (userId) => request(`/reservations?userId=${userId}`);
@@ -51,7 +52,7 @@ export const deleteReservation = (id) => request(`/reservations/${id}`, { method
 export const getUsers = () => request('/users');
 export const deleteUser = (id) => request(`/users/${id}`, { method: 'DELETE' });
 
-// Messages
+//  Messages
 export const getMessages = () => request('/messages');
 export const createMessage = (data) => request('/messages', { method: 'POST', body: JSON.stringify(data) });
 export const deleteMessage = (id) => request(`/messages/${id}`, { method: 'DELETE' });
