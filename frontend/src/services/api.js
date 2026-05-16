@@ -55,3 +55,4 @@ export const deleteUser = (id) => request(`/users/${id}`, { method: 'DELETE' });
 export const getMessages = () => request('/messages');
 export const createMessage = (data) => request('/messages', { method: 'POST', body: JSON.stringify(data) });
 export const deleteMessage = (id) => request(`/messages/${id}`, { method: 'DELETE' });
+
