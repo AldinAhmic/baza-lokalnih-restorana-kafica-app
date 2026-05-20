@@ -1,0 +1,470 @@
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+}
+
+.heroBgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 10, 0, 0.65) 0%,
+    rgba(20, 10, 0, 0.75) 50%,
+    rgba(20, 10, 0, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 120px;
+  padding-bottom: 60px;
+}
+
+.heroBadge {
+  display: inline-block;
+  padding: 8px 24px;
+  border: 1px solid rgba(201, 169, 110, 0.5);
+  border-radius: 100px;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.heroTitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 600;
+  color: white;
+  line-height: 1.05;
+  margin-bottom: 28px;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.heroTitle em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.heroSubtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255,255,255,0.7);
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.heroButtons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease 0.8s both;
+  margin-bottom: 60px;
+}
+
+.heroStats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  animation: fadeInUp 0.8s ease 1s both;
+}
+
+.heroStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.heroStatNum {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.heroStatLabel {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.heroStatDivider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.15);
+}
+
+.heroScroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: fadeInUp 1s ease 1.2s both;
+}
+
+.scrollIndicator {
+  width: 24px;
+  height: 38px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  position: relative;
+}
+
+.scrollIndicator::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 2px;
+  animation: scrollBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  50% { transform: translateX(-50%) translateY(8px); opacity: 0.3; }
+}
+
+/* CARDS SECTION */
+.cardsSection {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.mainCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.mainCard {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: var(--shadow-lg);
+}
+
+.mainCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+.mainCardImage {
+  position: absolute;
+  inset: 0;
+}
+
+.mainCardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mainCard:hover .mainCardImage img {
+  transform: scale(1.05);
+}
+
+.mainCardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20,10,0,0.9) 0%, rgba(20,10,0,0.3) 60%, transparent 100%);
+  transition: opacity 0.3s;
+}
+
+.mainCard:hover .mainCardOverlay {
+  background: linear-gradient(to top, rgba(20,10,0,0.95) 0%, rgba(20,10,0,0.5) 60%, transparent 100%);
+}
+
+.mainCardContent {
+  position: relative;
+  z-index: 1;
+  padding: 40px;
+}
+
+.mainCardIcon {
+  width: 64px;
+  height: 64px;
+  background: var(--gold);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brown-deep);
+  margin-bottom: 20px;
+  transition: transform 0.3s;
+}
+
+.mainCard:hover .mainCardIcon {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.mainCardTitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.mainCardDesc {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 320px;
+}
+
+.mainCardBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  background: var(--gold);
+  color: var(--brown-deep);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.mainCard:hover .mainCardBtn {
+  background: white;
+  gap: 14px;
+}
+
+/* ABOUT SECTION */
+.aboutSection {
+  padding: 100px 0;
+  background: var(--warm-white);
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.techGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.techItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.techItem:hover {
+  border-color: var(--brown-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.techIcon {
+  width: 36px;
+  height: 36px;
+  background: var(--brown-pale);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brown-rich);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.techName {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--brown-deep);
+  margin-bottom: 2px;
+}
+
+.techDesc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.aboutRight {
+  position: relative;
+}
+
+.aboutImageWrapper {
+  position: relative;
+}
+
+.aboutImage {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+}
+
+.aboutImageCard {
+  position: absolute;
+  bottom: -20px;
+  left: -24px;
+  background: var(--warm-white);
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.aboutImageCardStar {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.aboutImageCardText {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--brown-deep);
+  font-style: italic;
+}
+
+/* CONTACT SECTION */
+.contactSection {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contactFormWrapper {
+  background: var(--warm-white);
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.mapWrapper {
+  position: sticky;
+  top: 100px;
+}
+
+.mapContainer {
+  height: 400px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .aboutGrid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .aboutImageCard {
+    left: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainCards {
+    grid-template-columns: 1fr;
+  }
+
+  .mainCard {
+    min-height: 380px;
+  }
+
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroStats {
+    gap: 24px;
+  }
+
+  .techGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contactFormWrapper {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroButtons {
+    flex-direction: column;
+  }
+}
