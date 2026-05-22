@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { FiCalendar, FiClock, FiUsers, FiMapPin } from 'react-icons/fi';
-import { getUserReservations } from '../services/api';
+import { FiCalendar, FiClock, FiUsers, FiMapPin, FiTrash2 } from 'react-icons/fi';
+import { toast } from 'react-toastify';
+import { getUserReservations, deleteReservation } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import Loader from '../components/Loader';
 
@@ -21,6 +22,17 @@ const Rezervacije = () => {
       .then(data => setReservations(data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))))
       .finally(() => setLoading(false));
   }, [user]);
+
+  const handleDelete = async (id) => {
+    if (!confirm('Da li ste sigurni da želite otkazati ovu rezervaciju?')) return;
+    try {
+      await deleteReservation(id);
+      setReservations(prev => prev.filter(r => r.id !== id));
+      toast.success('Rezervacija otkazana.');
+    } catch {
+      toast.error('Greška pri otkazivanju rezervacije.');
+    }
+  };
 
   if (loading) return <Loader />;
 
@@ -126,6 +138,17 @@ const Rezervacije = () => {
                       </p>
                     )}
                   </div>
+
+                  {/* Actions */}
+                  {res.status === 'pending' && (
+                    <button
+                      onClick={() => handleDelete(res.id)}
+                      className="btn-danger btn-sm"
+                      style={{ flexShrink: 0 }}
+                    >
+                      <FiTrash2 size={14} /> Otkaži
+                    </button>
+                  )}
                 </div>
               );
             })}
