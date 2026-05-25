@@ -29,7 +29,7 @@ export default function App() {
 
   return (
     <>
-      <Navbar onLoginClick={() => setAuthModalOpen(true)} />
+      <Navbar onLoginClick={() => setAuthModalOpen(true)} onRegisterClick={() => setAuthModalOpen(true)} />
 
       <main style={{ minHeight: '100vh' }}>
         <Routes>

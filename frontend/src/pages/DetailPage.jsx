@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { FiMapPin, FiPhone, FiClock, FiExternalLink, FiArrowLeft, FiUsers } from 'react-icons/fi';
 import { MdRestaurant } from 'react-icons/md';
 import { getRestaurant, getCafe } from '../services/api';
@@ -9,7 +9,6 @@ import Loader from '../components/Loader';
 
 const DetailPage = ({ type }) => {
   const { id } = useParams();
-  const navigate = useNavigate();
   const [venue, setVenue] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiSend, FiCheck } from 'react-icons/fi';
+import { FiArrowRight, FiSend } from 'react-icons/fi';
 import { MdRestaurant } from 'react-icons/md';
 import { GiCoffeeCup } from 'react-icons/gi';
 import { FaCode, FaServer, FaRoute, FaLock, FaDatabase } from 'react-icons/fa';
@@ -12,7 +12,14 @@ const Home = () => {
   const [contactForm, setContactForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [contactErrors, setContactErrors] = useState({});
   const [contactLoading, setContactLoading] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const heroRef = useRef(null);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -113,53 +120,37 @@ const Home = () => {
       {/* MAIN CARDS */}
       <section className={styles.cardsSection}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <div style={{ textAlign: 'center', marginBottom: isMobile ? 32 : 56 }}>
             <span className="section-badge">Otkrijte Zenicu</span>
             <h2 className="section-title">Šta tražite danas?</h2>
             <div className="divider" />
             <p className="section-subtitle">Odaberite kategoriju i počnite kulinarsko putovanje kroz grad Zenicu</p>
           </div>
 
-          <div className={styles.mainCards}>
-            {/* Restaurants Card */}
+          <div className={styles.mainCards} style={{ flexDirection: isMobile ? 'column' : 'row' }}>
             <Link to="/restorani" className={styles.mainCard}>
               <div className={styles.mainCardImage}>
-                <img
-                  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80"
-                  alt="Restorani Zenica"
-                />
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Restorani Zenica" />
                 <div className={styles.mainCardOverlay} />
               </div>
               <div className={styles.mainCardContent}>
-                <div className={styles.mainCardIcon}>
-                  <MdRestaurant size={32} />
-                </div>
+                <div className={styles.mainCardIcon}><MdRestaurant size={32} /></div>
                 <h3 className={styles.mainCardTitle}>Restorani</h3>
                 <p className={styles.mainCardDesc}>Top 10 restorana u Zenici – bosanska kuhinja, mediteranski specijaliteti, internacionalna gastronomija</p>
-                <div className={styles.mainCardBtn}>
-                  Istraži <FiArrowRight size={18} />
-                </div>
+                <div className={styles.mainCardBtn}>Istraži <FiArrowRight size={18} /></div>
               </div>
             </Link>
 
-            {/* Cafes Card */}
             <Link to="/kafici" className={styles.mainCard}>
               <div className={styles.mainCardImage}>
-                <img
-                  src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80"
-                  alt="Kafići Zenica"
-                />
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="Kafići Zenica" />
                 <div className={styles.mainCardOverlay} />
               </div>
               <div className={styles.mainCardContent}>
-                <div className={styles.mainCardIcon}>
-                  <GiCoffeeCup size={32} />
-                </div>
+                <div className={styles.mainCardIcon}><GiCoffeeCup size={32} /></div>
                 <h3 className={styles.mainCardTitle}>Kafići</h3>
                 <p className={styles.mainCardDesc}>Top 10 kafića u Zenici – specialty kafa, rooftop barovi, artisan pekare i omiljeni kutci za opuštanje</p>
-                <div className={styles.mainCardBtn}>
-                  Istraži <FiArrowRight size={18} />
-                </div>
+                <div className={styles.mainCardBtn}>Istraži <FiArrowRight size={18} /></div>
               </div>
             </Link>
           </div>
@@ -169,12 +160,10 @@ const Home = () => {
       {/* ABOUT / O NAMA */}
       <section id="o-nama" className={styles.aboutSection}>
         <div className="container">
-          <div className={styles.aboutGrid}>
+          <div className={styles.aboutGrid} style={{ gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr' }}>
             <div className={styles.aboutLeft}>
               <span className="section-badge">O Projektu</span>
-              <h2 className="section-title" style={{ textAlign: 'left', margin: '16px 0' }}>
-                O Nama
-              </h2>
+              <h2 className="section-title" style={{ textAlign: 'left', margin: '16px 0' }}>O Nama</h2>
               <div style={{ width: 60, height: 2, background: 'var(--gold)', marginBottom: 24 }} />
               <p style={{ color: 'var(--text-medium)', lineHeight: 1.8, fontSize: '1rem', fontWeight: 300, marginBottom: 24 }}>
                 <strong style={{ fontFamily: 'Cormorant Garamond, serif', fontStyle: 'italic' }}>Zenica Food Guide</strong> je
@@ -197,19 +186,22 @@ const Home = () => {
                 ))}
               </div>
             </div>
-            <div className={styles.aboutRight}>
-              <div className={styles.aboutImageWrapper}>
-                <img
-                  src="https://www.tourismbih.com/wp-content/uploads/2019/02/Visit_Zenica_Tourism.jpeg"
-                  alt="About Zenica Food"
-                  className={styles.aboutImage}
-                />
-                <div className={styles.aboutImageCard}>
-                  <div className={styles.aboutImageCardStar}>⭐⭐⭐⭐⭐</div>
-                  <p className={styles.aboutImageCardText}>Pouzdan vodič kroz Zenicu</p>
+
+            {!isMobile && (
+              <div className={styles.aboutRight}>
+                <div className={styles.aboutImageWrapper}>
+                  <img
+                    src="https://www.tourismbih.com/wp-content/uploads/2019/02/Visit_Zenica_Tourism.jpeg"
+                    alt="About Zenica Food"
+                    className={styles.aboutImage}
+                  />
+                  <div className={styles.aboutImageCard}>
+                    <div className={styles.aboutImageCardStar}>⭐⭐⭐⭐⭐</div>
+                    <p className={styles.aboutImageCardText}>Pouzdan vodič kroz Zenicu</p>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -217,18 +209,17 @@ const Home = () => {
       {/* CONTACT */}
       <section id="kontakt" className={styles.contactSection}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <div style={{ textAlign: 'center', marginBottom: isMobile ? 32 : 56 }}>
             <span className="section-badge">Pišite Nam</span>
             <h2 className="section-title">Kontaktirajte Nas</h2>
             <div className="divider" />
             <p className="section-subtitle">Imate pitanja, prijedloge ili želite dodati vaš restoran? Pišite nam!</p>
           </div>
 
-          <div className={styles.contactGrid}>
-            {/* Form */}
+          <div className={styles.contactGrid} style={{ gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr' }}>
             <div className={styles.contactFormWrapper}>
               <form onSubmit={handleContactSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 16 }}>
                   <div className="form-group">
                     <label className="form-label">Vaše Ime</label>
                     <input
@@ -283,29 +274,30 @@ const Home = () => {
               </form>
             </div>
 
-            {/* Map */}
-            <div className={styles.mapWrapper}>
-              <div style={{ marginBottom: 20 }}>
-                <h3 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.6rem', color: 'var(--brown-deep)', marginBottom: 8 }}>
-                  Pronađite nas
-                </h3>
-                <p style={{ color: 'var(--text-light)', fontSize: '0.9rem', fontWeight: 300 }}>
-                  Zenica, Bosna i Hercegovina
-                </p>
+            {!isMobile && (
+              <div className={styles.mapWrapper}>
+                <div style={{ marginBottom: 20 }}>
+                  <h3 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '1.6rem', color: 'var(--brown-deep)', marginBottom: 8 }}>
+                    Pronađite nas
+                  </h3>
+                  <p style={{ color: 'var(--text-light)', fontSize: '0.9rem', fontWeight: 300 }}>
+                    Zenica, Bosna i Hercegovina
+                  </p>
+                </div>
+                <div className={styles.mapContainer}>
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d45228.30961419754!2d17.864800!3d44.203400!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475f5a7af2dcc7e1%3A0xa5f70d72e1e7b6b7!2sZenica!5e0!3m2!1sbs!2sba!4v1710000000000!5m2!1sbs!2sba"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 'none', borderRadius: 'var(--radius-md)' }}
+                    allowFullScreen=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Zenica mapa"
+                  />
+                </div>
               </div>
-              <div className={styles.mapContainer}>
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d45228.30961419754!2d17.864800!3d44.203400!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475f5a7af2dcc7e1%3A0xa5f70d72e1e7b6b7!2sZenica!5e0!3m2!1sbs!2sba!4v1710000000000!5m2!1sbs!2sba"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 'none', borderRadius: 'var(--radius-md)' }}
-                  allowFullScreen=""
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Zenica mapa"
-                />
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </section>

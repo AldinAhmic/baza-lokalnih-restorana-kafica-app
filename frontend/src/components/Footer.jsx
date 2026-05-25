@@ -21,7 +21,7 @@ const Footer = () => {
               </span>
             </div>
             <p style={{ fontSize: '0.88rem', lineHeight: 1.7, fontWeight: 300, color: 'var(--brown-muted)', maxWidth: 240 }}>
-              Otkrijte najbolje restorane i kafiće u Zenici. Vaš kulinarki vodič kroz grad na Vrbasu.
+              Otkrijte najbolje restorane i kafiće u Zenici. Vaš kulinarki vodič kroz grad Zenicu.
             </p>
             <div style={{ display: 'flex', gap: 12, marginTop: 20 }}>
               {[FiInstagram, FiFacebook, FiTwitter].map((Icon, i) => (

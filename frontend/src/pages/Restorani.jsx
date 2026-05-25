@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FiSearch, FiFilter } from 'react-icons/fi';
+import { FiSearch } from 'react-icons/fi';
 import { getRestaurants } from '../services/api';
 import { RestaurantCard } from '../components/VenueCard';
 import Loader from '../components/Loader';
@@ -11,6 +11,13 @@ const Restorani = () => {
   const [search, setSearch] = useState('');
   const [minRating, setMinRating] = useState(0);
   const [sortBy, setSortBy] = useState('rating');
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     getRestaurants()
@@ -52,16 +59,17 @@ const Restorani = () => {
         </div>
       </div>
 
-      <div className="container" style={{ padding: '60px 24px' }}>
+      <div className="container" style={{ padding: isMobile ? '32px 16px' : '60px 24px' }}>
         {/* Filters */}
         <div style={{
           display: 'flex',
-          gap: 16,
-          marginBottom: 48,
+          gap: 12,
+          marginBottom: isMobile ? 24 : 48,
+          flexDirection: isMobile ? 'column' : 'row',
           flexWrap: 'wrap',
-          alignItems: 'center',
+          alignItems: isMobile ? 'stretch' : 'center',
           background: 'var(--warm-white)',
-          padding: '24px 28px',
+          padding: isMobile ? '16px' : '24px 28px',
           borderRadius: 'var(--radius-lg)',
           border: '1px solid var(--border)',
           boxShadow: 'var(--shadow-sm)',
@@ -72,7 +80,7 @@ const Restorani = () => {
               type="text"
               className="form-input"
               style={{ paddingLeft: 42 }}
-              placeholder="Pretraži restorane, kuhinju, adresu..."
+              placeholder="Pretraži restorane..."
               value={search}
               onChange={e => setSearch(e.target.value)}
             />
@@ -84,7 +92,7 @@ const Restorani = () => {
             </label>
             <select
               className="form-input"
-              style={{ width: 'auto', padding: '12px 36px 12px 16px' }}
+              style={{ flex: 1, padding: '12px 16px' }}
               value={minRating}
               onChange={e => setMinRating(parseFloat(e.target.value))}
             >
@@ -102,7 +110,7 @@ const Restorani = () => {
             </label>
             <select
               className="form-input"
-              style={{ width: 'auto', padding: '12px 36px 12px 16px' }}
+              style={{ flex: 1, padding: '12px 16px' }}
               value={sortBy}
               onChange={e => setSortBy(e.target.value)}
             >
@@ -112,7 +120,7 @@ const Restorani = () => {
             </select>
           </div>
 
-          <div style={{ marginLeft: 'auto', fontSize: '0.85rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             {filtered.length} {filtered.length === 1 ? 'restoran' : 'restorana'}
           </div>
         </div>
@@ -129,7 +137,7 @@ const Restorani = () => {
             </button>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? 16 : 28 }}>
             {filtered.map((restaurant, i) => (
               <div key={restaurant.id} style={{ animationDelay: `${i * 0.1}s` }}>
                 <RestaurantCard restaurant={restaurant} />

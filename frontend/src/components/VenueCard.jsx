@@ -1,15 +1,22 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FiMapPin, FiArrowRight, FiUsers } from 'react-icons/fi';
-import { MdRestaurant } from 'react-icons/md';
+import { FiMapPin, FiArrowRight } from 'react-icons/fi';
 import StarRating from './StarRating';
 
 const VenueCard = ({ venue, type }) => {
   const path = type === 'restaurant' ? `/restorani/${venue.id}` : `/kafici/${venue.id}`;
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 600);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 600);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <div style={{
       display: 'flex',
-      gap: 0,
+      flexDirection: isMobile ? 'column' : 'row',
       background: 'var(--warm-white)',
       borderRadius: 'var(--radius-lg)',
       overflow: 'hidden',
@@ -28,7 +35,12 @@ const VenueCard = ({ venue, type }) => {
     }}
     >
       {/* Image */}
-      <div style={{ position: 'relative', width: '40%', flexShrink: 0, height: 315 }}>
+      <div style={{
+        position: 'relative',
+        width: isMobile ? '100%' : '40%',
+        flexShrink: 0,
+        height: isMobile ? 220 : 315,
+      }}>
         <img
           src={venue.image}
           alt={venue.name}
@@ -70,12 +82,19 @@ const VenueCard = ({ venue, type }) => {
       </div>
 
       {/* Content */}
-      <div style={{ flex: 1, padding: '32px 36px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
+      <div style={{
+        flex: 1,
+        padding: isMobile ? '20px' : '32px 36px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        gap: 20,
+      }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 12 }}>
             <h3 style={{
               fontFamily: 'Cormorant Garamond, serif',
-              fontSize: 'clamp(1.4rem, 2vw, 1.8rem)',
+              fontSize: isMobile ? '1.4rem' : 'clamp(1.4rem, 2vw, 1.8rem)',
               color: 'var(--brown-deep)',
               lineHeight: 1.2,
             }}>
@@ -96,20 +115,20 @@ const VenueCard = ({ venue, type }) => {
             <span style={{ fontSize: '0.88rem' }}>{venue.address}</span>
           </div>
 
-          <p style={{ color: 'var(--text-medium)', fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300 }}>
-            {venue.description}
-          </p>
+          {!isMobile && (
+            <p style={{ color: 'var(--text-medium)', fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300 }}>
+              {venue.description}
+            </p>
+          )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 16, borderTop: '1px solid var(--border)' }}>
-          <div style={{ display: 'flex', gap: 20 }}>
-            {venue.hours && (
-              <div>
-                <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 2 }}>Radno Vrijeme</p>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-medium)', fontWeight: 500 }}>{venue.hours.split(',')[0]}</p>
-              </div>
-            )}
-          </div>
+          {venue.hours && (
+            <div>
+              <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 2 }}>Radno Vrijeme</p>
+              <p style={{ fontSize: '0.82rem', color: 'var(--text-medium)', fontWeight: 500 }}>{venue.hours.split(',')[0]}</p>
+            </div>
+          )}
           <Link to={path} className="btn-primary btn-sm" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             Detalji <FiArrowRight size={14} />
           </Link>
