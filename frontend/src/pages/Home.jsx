@@ -117,7 +117,7 @@ const Home = () => {
             <span className="section-badge">Otkrijte Zenicu</span>
             <h2 className="section-title">Šta tražite danas?</h2>
             <div className="divider" />
-            <p className="section-subtitle">Odaberite kategoriju i počnite kulinarsko putovanje kroz grad na Vrbasu</p>
+            <p className="section-subtitle">Odaberite kategoriju i počnite kulinarsko putovanje kroz grad Zenicu</p>
           </div>
 
           <div className={styles.mainCards}>
@@ -290,7 +290,7 @@ const Home = () => {
                   Pronađite nas
                 </h3>
                 <p style={{ color: 'var(--text-light)', fontSize: '0.9rem', fontWeight: 300 }}>
-                  Zenica, Bosna i Hercegovina – grad na rijeci Vrbas
+                  Zenica, Bosna i Hercegovina
                 </p>
               </div>
               <div className={styles.mapContainer}>
