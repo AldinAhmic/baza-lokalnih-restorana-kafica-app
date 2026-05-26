@@ -95,22 +95,6 @@ const Home = () => {
               Istraži Kafiće <FiArrowRight size={16} />
             </Link>
           </div>
-          <div className={styles.heroStats}>
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatNum}>10+</span>
-              <span className={styles.heroStatLabel}>Restorana</span>
-            </div>
-            <div className={styles.heroStatDivider} />
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatNum}>10+</span>
-              <span className={styles.heroStatLabel}>Kafića</span>
-            </div>
-            <div className={styles.heroStatDivider} />
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatNum}>100%</span>
-              <span className={styles.heroStatLabel}>Provjereno</span>
-            </div>
-          </div>
         </div>
         <div className={styles.heroScroll}>
           <div className={styles.scrollIndicator} />
