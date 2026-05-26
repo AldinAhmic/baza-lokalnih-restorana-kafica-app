@@ -76,7 +76,7 @@ const Home = () => {
           />
         </div>
         <div className={`${styles.heroContent} container`}>
-          <div className={styles.heroBadge}>
+          <div className={styles.heroBadge} style={{ marginTop: '80px'}}>
             ✦ Zenica, Bosna i Hercegovina ✦
           </div>
           <h1 className={styles.heroTitle}>
