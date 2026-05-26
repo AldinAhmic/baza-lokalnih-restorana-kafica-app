@@ -58,7 +58,7 @@ const DetailPage = ({ type }) => {
         }} />
 
         {/* Back button */}
-        <div style={{ position: 'absolute', top: 24, left: 24 }}>
+        <div style={{ position: 'absolute', top: 24, left: 24, zIndex: 200 }}>
           <Link to={backPath} style={{
             display: 'inline-flex',
             alignItems: 'center',
