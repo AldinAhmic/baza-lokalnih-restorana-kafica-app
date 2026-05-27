@@ -10,6 +10,7 @@ Sveobuhvatna platforma za pregled i recenzije ugostiteljskih objekata.
 - **Aldin:** Kontejnerizacija aplikacije (Docker), pisanje `docker-compose` konfiguracije i automatizacija deploymenta.
 - **Lamija:** Optimizacija performansi frontend kontejnera i rad sa okruženjskim varijablama unutar Docker okruženja.
 - **Tajra:** Upravljanje resursima dizajna unutar repozitorija i dokumentacija sistemskih zahtjeva za korisnički interfejs.
+# Napomena: Uloge su formalno dodjijeljene, sva tri člana radila su na svakom dijelu projekta zajedno.
   
 ## Tehnička Dokumentacija
 
@@ -37,20 +38,29 @@ Sveobuhvatna platforma za pregled i recenzije ugostiteljskih objekata.
     └───────────────┘
 
 ### Dizajn Identitet
-Paleta boja: [U pripremi: HEX kodovi nakon finalizacije Figme]
-Fontovi: [U pripremi: Odabir fontova]
+Paleta boja: #FAF7F2, #FFFFFF, #2C1810, #5C3317, #8B5E3C, #C9A96E, #4A3728, #9E8878, #E0CFC0 
+Fontovi:  Cormorant Garamond,  Jost
 
 ### Korisničke uloge i Pristup
 Gost: Pregled lokala, pretraga i filtriranje.
 Korisnik: Ostavljanje recenzija i ocjenjivanje lokala.
 Administrator: Upravljanje listom lokala i moderacija recenzija.
 
-##Upute za lokalno pokretanje
-###Prerequisites: Instaliran Docker i Docker Desktop.
-###Klonirajte repozitorij: git clone [URL_REPOZITORIJA]
-###Pozicionirajte se u folder: cd [naziv-foldera]
-###Pokrenite sistem: docker-compose up --build
-###Aplikacija je dostupna na: http://localhost:3000
+## Upute za lokalno pokretanje
+### Prerequisites
+Instaliran Docker i Docker Desktop.
+### Klonirajte repozitorij
+git clone [URL_REPOZITORIJA]
+### Pozicionirajte se u folder
+cd [naziv-foldera]
+### Pokrenite sistem
+docker-compose up --build
+### Aplikacija je dostupna na
+http://localhost
+## Produkcija (GCP)
+Produkcijski URL: [Link će biti dostupan nakon deploymenta]
+### Platforma
+Google Cloud Run
 
 ##Produkcija (GCP)
 Produkcijski URL: [Link će biti dostupan nakon deploymenta]
