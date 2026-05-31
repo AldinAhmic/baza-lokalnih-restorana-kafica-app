@@ -99,10 +99,12 @@ gcloud projects add-iam-policy-binding silicon-cell-497612-c2 \
 Tokom deploymenta naišli smo na organizacijsku IAM politiku 
 (`constraints/run.managed.requireInvokerIam`) koja je nametnuta 
 na nivou fakultetske organizacije i onemogućava postavljanje 
-javnog pristupa (allUsers) na Cloud Run servisima.
-
+javnog pristupa (allUsers) na Cloud Run servisima. Uspjeli smo riješiti IAP konfiguracijom,
+ali problem je što NGNIX na GCP frontendu nema Google credentials da pristupi GCP backendu koji 
+je zaštićen IAM politikom. Može se riješiti Service Account ključem u ngnixu ali iam.disableServiceAccountKeyCreation
+bolkira Service account ključeve.
 Kao alternativa, frontend je deployан na **Vercel**, 
-a backend na **Railway** koji su javno dostupni
+a backend na **Railway** koji su javno dostupni.
 
 ## Upute za lokalno pokretanje
 ### Prerequisites
@@ -116,12 +118,11 @@ docker-compose up --build
 ### Aplikacija je dostupna na
 http://localhost
 ## Produkcija (GCP)
-Produkcijski URL: [Link će biti dostupan nakon deploymenta]
 ### Platforma
 Google Cloud Run
 
 ##Produkcija 
-Produkcijski URL (GCP): https://frontend-405319558552.europe-west1.run.app/ ( PROBLEM SA FAKULTETSKIM MAILOM - IAM PRAVA PRISTUPA)
+Produkcijski URL (GCP): https://frontend-405319558552.europe-west1.run.app/ ( PROBLEM SA FAKULTETSKIM MAILOM - IAM PRAVA PRISTUPA) 
 Produkcijski URL (Vercel/Railway): https://baza-lokalnih-restorana-kafica-app.vercel.app/
 
 ##Snimci ekrana (Screenshots)
@@ -135,7 +136,10 @@ Produkcijski URL (Vercel/Railway): https://baza-lokalnih-restorana-kafica-app.ve
 ![MobilniPrikaz](./screenshots/MobilniPrikaz.png)
 ### GCP Cloud Run konzola
 ![GCP](./screenshots/GCP.png)
-
+### VMComputeEngine 
+![VM](./screenshots/VM.png)
+### HealthCheck
+![HealthCheck](./screenshots/HealthCheck.png)
 
 
 
