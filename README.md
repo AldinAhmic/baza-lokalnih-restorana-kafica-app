@@ -19,7 +19,7 @@ Sveobuhvatna platforma za pregled i recenzije ugostiteljskih objekata.
 - **Backend:** Node.js 18.x, JSON Server 0.17.4, db.json 
 - **Kontejnerizacija:** Docker 24.x
 - **Infrastruktura:** Docker Compose, GitHub Actions
-- **Cloud:** Google Cloud Platform (GCP Cloud Run)
+- **Cloud:** Google Cloud Platform (GCP Cloud Run), Vercel/RailWay
 
 ### Arhitektura Sistema
 
@@ -43,16 +43,74 @@ Fontovi:  Cormorant Garamond,  Jost
 
 ### Korisničke uloge i Pristup
 Gost: Pregled lokala, pretraga i filtriranje.
-Korisnik: Ostavljanje recenzija i ocjenjivanje lokala.
+Korisnik: Pregled lokala, pretraga, filtriranje i rezervacija termina
 Administrator: Upravljanje listom lokala i moderacija recenzija.
+## GCP Setup Procedura
+
+### Korištene komande
+
+# 1. Prijava i postavljanje projekta
+gcloud auth login
+gcloud config set project silicon-cell-497612-c2
+
+# 2. Omogućavanje API-ja
+gcloud services enable artifactregistry.googleapis.com \
+  run.googleapis.com cloudbuild.googleapis.com
+
+# 3. Kreiranje Artifact Registry repozitorija
+gcloud artifacts repositories create food-guide \
+  --repository-format=docker \
+  --location=europe-west1 \
+  --description="Zenica Food Guide"
+
+# 4. Autentifikacija Dockera
+gcloud auth configure-docker europe-west1-docker.pkg.dev
+
+# 5. Build i push Docker image-a
+docker build -t europe-west1-docker.pkg.dev/silicon-cell-497612-c2/food-guide/backend ./backend
+docker push europe-west1-docker.pkg.dev/silicon-cell-497612-c2/food-guide/backend
+
+docker build -t europe-west1-docker.pkg.dev/silicon-cell-497612-c2/food-guide/frontend ./frontend
+docker push europe-west1-docker.pkg.dev/silicon-cell-497612-c2/food-guide/frontend
+
+# 6. Deploy na Cloud Run
+gcloud run deploy backend \
+  --image europe-west1-docker.pkg.dev/silicon-cell-497612-c2/food-guide/backend \
+  --platform managed \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --port 3001
+
+gcloud run deploy frontend \
+  --image europe-west1-docker.pkg.dev/silicon-cell-497612-c2/food-guide/frontend \
+  --platform managed \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --port 8080
+
+# 7. Dodavanje IAM pristupa članovima tima
+gcloud projects add-iam-policy-binding silicon-cell-497612-c2 \
+  --member="user:tajra.havel.25@size.ba" --role="roles/editor"
+
+gcloud projects add-iam-policy-binding silicon-cell-497612-c2 \
+  --member="user:lamija.kozo.25@size.ba" --role="roles/editor"
+  
+### Napomena o javnom pristupu
+Tokom deploymenta naišli smo na organizacijsku IAM politiku 
+(`constraints/run.managed.requireInvokerIam`) koja je nametnuta 
+na nivou fakultetske organizacije i onemogućava postavljanje 
+javnog pristupa (allUsers) na Cloud Run servisima.
+
+Kao alternativa, frontend je deployан na **Vercel**, 
+a backend na **Railway** koji su javno dostupni
 
 ## Upute za lokalno pokretanje
 ### Prerequisites
 Instaliran Docker i Docker Desktop.
 ### Klonirajte repozitorij
-git clone [URL_REPOZITORIJA]
+git clone https://github.com/AldinAhmic/baza-lokalnih-restorana-kafica-app.git
 ### Pozicionirajte se u folder
-cd [naziv-foldera]
+cd baza-lokalnih-restorana-kafica-app
 ### Pokrenite sistem
 docker-compose up --build
 ### Aplikacija je dostupna na
@@ -62,21 +120,21 @@ Produkcijski URL: [Link će biti dostupan nakon deploymenta]
 ### Platforma
 Google Cloud Run
 
-##Produkcija (GCP)
-Produkcijski URL: [Link će biti dostupan nakon deploymenta]
-###Platforma: Google Cloud Run
+##Produkcija 
+Produkcijski URL (GCP): https://frontend-405319558552.europe-west1.run.app/ ( PROBLEM SA FAKULTETSKIM MAILOM - IAM PRAVA PRISTUPA)
+Produkcijski URL (Vercel/Railway): https://baza-lokalnih-restorana-kafica-app.vercel.app/
 
 ##Snimci ekrana (Screenshots)
-(Slijedi nakon implementacije faza:)
-[ ] Landing page
-
-[ ] Prijava korisnika
-
-[ ] Admin panel
-
-[ ] Mobilni prikaz
-
-[ ] GCP Cloud Run konzola
+### LandingPage
+![Landing Page](./screenshots/LandingPage.png)
+### Prijava korisnika
+![Prijava](./screenshots/Prijava.png)
+### Admin panel
+![AdminPanel](./screenshots/AdminPanel.png)
+### Mobilni prikaz
+![MobilniPrikaz](./screenshots/MobilniPrikaz.png)
+### GCP Cloud Run konzola
+![GCP](./screenshots/GCP.png)
 
 
 
