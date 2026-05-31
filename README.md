@@ -136,6 +136,12 @@ Produkcijski URL (Vercel/Railway): https://baza-lokalnih-restorana-kafica-app.ve
 ![MobilniPrikaz](./screenshots/MobilniPrikaz.png)
 ### GCP Cloud Run konzola
 ![GCP](./screenshots/GCP.png)
+### GCP Image
+![GCP](./screenshots/GCPimage.png)
+### GCP IAM
+![GCP](./screenshots/GCPIAM.png)
+### GCP IAP
+![GCP](./screenshots/GCPIAP.png)
 ### VMComputeEngine 
 ![VM](./screenshots/VM.png)
 ### HealthCheck
