@@ -75,36 +75,18 @@ docker push europe-west1-docker.pkg.dev/silicon-cell-497612-c2/food-guide/fronte
 
 # 6. Deploy na Cloud Run
 gcloud run deploy backend \
-  --image europe-west1-docker.pkg.dev/silicon-cell-497612-c2/food-guide/backend \
+  --image europe-west1-docker.pkg.dev/zenicafoodguide/food-guide/backend
   --platform managed \
   --region europe-west1 \
   --allow-unauthenticated \
   --port 3001
 
 gcloud run deploy frontend \
-  --image europe-west1-docker.pkg.dev/silicon-cell-497612-c2/food-guide/frontend \
+  --image europe-west1-docker.pkg.dev/zenicafoodguide/food-guide/frontend
   --platform managed \
   --region europe-west1 \
   --allow-unauthenticated \
   --port 8080
-
-# 7. Dodavanje IAM pristupa članovima tima
-gcloud projects add-iam-policy-binding silicon-cell-497612-c2 \
-  --member="user:tajra.havel.25@size.ba" --role="roles/editor"
-
-gcloud projects add-iam-policy-binding silicon-cell-497612-c2 \
-  --member="user:lamija.kozo.25@size.ba" --role="roles/editor"
-  
-### Napomena o javnom pristupu
-Tokom deploymenta naišli smo na organizacijsku IAM politiku 
-(`constraints/run.managed.requireInvokerIam`) koja je nametnuta 
-na nivou fakultetske organizacije i onemogućava postavljanje 
-javnog pristupa (allUsers) na Cloud Run servisima. Uspjeli smo riješiti IAP konfiguracijom,
-ali problem je što NGNIX na GCP frontendu nema Google credentials da pristupi GCP backendu koji 
-je zaštićen IAM politikom. Može se riješiti Service Account ključem u ngnixu ali iam.disableServiceAccountKeyCreation
-bolkira Service account ključeve.
-Kao alternativa, frontend je deployан na **Vercel**, 
-a backend na **Railway** koji su javno dostupni.
 
 ## Upute za lokalno pokretanje
 ### Prerequisites
@@ -122,8 +104,7 @@ http://localhost
 Google Cloud Run
 
 ##Produkcija 
-Produkcijski URL (GCP): https://frontend-405319558552.europe-west1.run.app/ ( PROBLEM SA FAKULTETSKIM MAILOM - IAM PRAVA PRISTUPA) 
-Produkcijski URL (Vercel/Railway): https://baza-lokalnih-restorana-kafica-app.vercel.app/
+Produkcijski URL (GCP): https://frontend-910427350292.europe-west1.run.app/
 
 ##Snimci ekrana (Screenshots)
 ### LandingPage
@@ -138,10 +119,6 @@ Produkcijski URL (Vercel/Railway): https://baza-lokalnih-restorana-kafica-app.ve
 ![GCP](./screenshots/GCP.png)
 ### GCP Image
 ![GCP](./screenshots/GCPimage.png)
-### GCP IAM
-![GCP](./screenshots/GCPIAM.png)
-### GCP IAP
-![GCP](./screenshots/GCPIAP.png)
 ### VMComputeEngine 
 ![VM](./screenshots/VM.png)
 ### HealthCheck
