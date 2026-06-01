@@ -117,8 +117,6 @@ Produkcijski URL (GCP): https://frontend-910427350292.europe-west1.run.app/
 ![MobilniPrikaz](./screenshots/MobilniPrikaz.png)
 ### GCP Cloud Run konzola
 ![GCP](./screenshots/GCP.png)
-### GCP Image
-![GCP](./screenshots/GCPimage.png)
 ### VMComputeEngine 
 ![VM](./screenshots/VM.png)
 ### HealthCheck
